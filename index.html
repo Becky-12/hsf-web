@@ -273,7 +273,7 @@ $('#band').innerHTML=['¡Inscríbete ya!','Consulta ya por tu empresa','Vacantes
 const S=$$('.slide');let i=0,t;const go=k=>{i=k;S.forEach((s,j)=>s.classList.toggle('on',j==k));$$('.dots button').forEach((d,j)=>d.classList.toggle('on',j==k));clearTimeout(t);t=setTimeout(()=>go((k+1)%S.length),6000)};
 S.forEach((s,k)=>{const d=document.createElement('button');d.setAttribute('aria-label','Imagen '+(k+1));d.onclick=()=>go(k);$('.dots').append(d)});go(0);
 const VW={'#sobre-nosotros':'about','#webinar-iot':'webinar-iot','#webinar-sig':'webinar-sig','#webinar-kpi':'webinar-kpi'};
-const route=()=>{const v=VW[location.hash];$('#home').hidden=!!v;$$('.view').forEach(e=>e.hidden=e.id!==v);if(v)scrollTo(0,0);else if(location.hash){try{const e=document.querySelector(location.hash);e&&e.scrollIntoView()}catch(_){}}};addEventListener('hashchange',route);route();
+const route=()=>{const v=VW[location.hash];$('#home').hidden=!!v;$$('.view').forEach(e=>e.hidden=e.id!==v);if(v)scrollTo(0,0);else if(location.hash){try{const e=document.querySelector(location.hash);e&&e.scrollIntoView()}catch(_){}}};try{history.scrollRestoration='manual';const nv=performance.getEntriesByType('navigation')[0];if(nv&&nv.type==='reload'&&location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(_){}addEventListener('hashchange',route);route();
 $$('[data-d]').forEach(b=>b.onclick=()=>$('#'+b.dataset.d).showModal());
 $('#menu').onclick=()=>$('.links').classList.toggle('open');$$('.links a').forEach(a=>a.onclick=()=>$('.links').classList.remove('open'));
 document.documentElement.classList.add('js');
